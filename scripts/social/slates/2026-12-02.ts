@@ -36,7 +36,7 @@ const ibitBbl = ibit * P[close].brent_per_btc;
 
 const SLATE: Item[] = [
 	{ id: 'govt-cash-print-years', at: '2026-12-02T13:30:00Z', media: () => jpg(get('cash_p-us-govt'), 'govt-cash'),
-		text: `The US government holds ${f0(govt)} bitcoin, most of it seized in criminal cases.\n\nCashed out in $1 bills at ${closeWord}’s close: ${govtBn.toFixed(1)} billion notes.\n\nAmerica printed ${BEP_BN.toFixed(1)} billion banknotes of every kind in all of 2025. That’s ${(govtBn / BEP_BN).toFixed(1)} years of the whole money printer, in one seized stash. Who needs the printer?`,
+		text: `The US government holds ${f0(govt)} bitcoin, mostly seized in criminal cases.\n\nIn $1 bills at ${closeWord}’s close: ${govtBn.toFixed(1)} billion notes.\n\nAmerica printed ${BEP_BN.toFixed(1)} billion banknotes, every kind, in all of 2025. That’s ${(govtBn / BEP_BN).toFixed(1)} years of the money printer, in one seized stash. Who needs one?`,
 		reply: `2025 US banknote production: 4.776 billion notes, all denominations (Bureau of Engraving and Printing). Bitcoin $${f0(px)} (daily close, our dataset). Stack any holder:\n` + L('preset=us-govt&commodity=cash') },
 	{ id: 'spacex-metals-video', at: '2026-12-02T17:00:00Z', media: () => 'scripts/social/media/metals-spacex.mp4',
 		text: `SpaceX holds ${f0(spacex)} bitcoin. We weighed them three ways at ${weekday(VID)}’s close.\n\nIn gold: ${sxGoldT.toFixed(1)} tonnes. In silver: ${f0(Math.round(sxSilverT / 10) * 10)} tonnes.\n\nThe third is plutonium-238, the fuel inside NASA’s deep-space probes, Voyager included. How much would a rocket company’s bitcoin buy?`,
