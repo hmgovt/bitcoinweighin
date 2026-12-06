@@ -39,7 +39,7 @@ const ibitKm = (ibit * px * BILL_THICKNESS_MM) / 1e6;
 
 const SLATE: Item[] = [
 	{ id: 'govt-gold-fort-knox', at: '2026-12-07T13:30:00Z', media: () => jpg(get('gold_p-us-govt'), 'govt-gold'),
-		text: `Fort Knox holds about 147 million ounces of gold.\n\nThe US government also holds ${f0(govt)} bitcoin, mostly seized in criminal cases. Swapped for gold at ${closeWord}’s close: ${(govtOz / 1e6).toFixed(1)} million ounces.\n\nThat’s ${knoxPct.toFixed(1)}% of Fort Knox. Which pile would you rather guard?`,
+		text: `Fort Knox holds about 147 million ounces of gold.\n\nThe US government also holds ${f0(govt)} bitcoin, mostly seized in criminal cases. Swapped for gold at ${closeWord}’s close: ${(govtOz / 1e6).toFixed(1)} million ounces.\n\nThat’s ${knoxPct.toFixed(2)}% of Fort Knox. Which pile would you rather guard?`,
 		reply: `Fort Knox: 147,341,858 troy oz (US Mint). Gold $${f0(P[close].xau_usd)} an ounce, bitcoin $${f0(px)}. Weigh any holder in gold:\n` + L('preset=us-govt&commodity=gold') },
 	{ id: 'satoshi-manhattan-video', at: '2026-12-07T17:00:00Z', media: () => 'scripts/social/media/manhattan-satoshi.mp4',
 		text: `Satoshi’s ${f0(satoshi)} bitcoin, spent on Manhattan land at ${weekday(VID)}’s close, lot by lot from the Battery.\n\nThey run out at ${frontierStreet(satM2) ?? 'the Battery'}.\n\nAt bitcoin’s record close in October 2025, the same coins reached ${frontierStreet(peakM2) ?? 'the Battery'}. Watch where they stop now.`,
