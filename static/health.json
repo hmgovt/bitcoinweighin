@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-06T09:38:33.363Z",
+  "lastRun": "2026-12-07T10:42:51.065Z",
   "type": "daily",
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "sources": {
     "btc": {
       "status": "ok",
@@ -24,22 +24,22 @@
     "oil_brent": {
       "status": "carry-back",
       "httpStatus": 200,
-      "rowCount": 5,
-      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=DCOILBRENTEU&observation_start=2026-11-25&observation_end=2026-12-05&api_key=***&file_type=json",
+      "rowCount": 4,
+      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=DCOILBRENTEU&observation_start=2026-11-26&observation_end=2026-12-06&api_key=***&file_type=json",
       "matchedDate": "2026-12-01"
     },
     "gasoline": {
       "status": "carry-back",
       "httpStatus": 200,
       "rowCount": 1,
-      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=GASREGW&observation_start=2026-11-25&observation_end=2026-12-05&api_key=***&file_type=json",
+      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=GASREGW&observation_start=2026-11-26&observation_end=2026-12-06&api_key=***&file_type=json",
       "matchedDate": "2026-11-30"
     },
     "diesel": {
       "status": "carry-back",
       "httpStatus": 200,
       "rowCount": 1,
-      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=GASDESW&observation_start=2026-11-25&observation_end=2026-12-05&api_key=***&file_type=json",
+      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=GASDESW&observation_start=2026-11-26&observation_end=2026-12-06&api_key=***&file_type=json",
       "matchedDate": "2026-11-30"
     }
   },
