@@ -39,7 +39,7 @@ const govtBbl = govt * P[close].brent_per_btc;
 const SLATE: Item[] = [
 	{ id: 'one-coin-manhattan-guess', at: '2026-12-09T13:30:00Z', media: () => jpg(get('manhattan_b-1'), 'one-coin-manhattan'),
 		text: `One bitcoin, spent on Manhattan land at ${closeWord}’s close.\n\nHow many square feet do you get?\n\nGuess, then look at the picture.`,
-		reply: `About ${f0(oneSqft)} sq ft at the Battery. At bitcoin’s record close in October 2025: about ${f0(peakSqft)}. Land at its 2014 value (Barr, Smith & Kulkarni), illustrative. Try any amount:\n` + L('btc=1&commodity=manhattan') },
+		reply: `${oneSqft.toPrecision(3)} sq ft at the Battery. At bitcoin’s record close in October 2025: about ${f0(peakSqft)}. Land at its 2014 value (Barr, Smith & Kulkarni), illustrative. Try any amount:\n` + L('btc=1&commodity=manhattan') },
 	{ id: 'satoshi-metals-video', at: '2026-12-09T17:00:00Z', media: () => 'scripts/social/media/metals-satoshi.mp4',
 		text: `Satoshi’s ${f0(satoshi)} bitcoin have never moved. We weighed them three ways at ${weekday(VID)}’s close.\n\nIn gold: ${f0(satGoldT)} tonnes. In silver: ${f0(Math.round(satSilverT / 100) * 100)} tonnes.\n\nThen plutonium-238, the rarest of the three. Guess the weight before the last cube lands.`,
 		reply: 'Daily closes, our dataset. Plutonium-238 has no open market, so its price is illustrative (DOE and NASA estimates). Weigh Satoshi’s coins in any metal:\n' + L('preset=satoshi&commodity=gold') },
