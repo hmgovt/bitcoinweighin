@@ -91,7 +91,7 @@ if (!(chg('brent_per_btc') < Math.min(chg('btc_usd'), chg('xau_per_btc'), chg('x
 
 const SLATE: Item[] = [
 	{ id: 'govt-cash-dc-miami', at: '2026-12-20T13:30:00Z', media: () => jpg(get('cash_p-us-govt'), 'govt-cash'),
-		text: `The US government holds ${f0(gov)} bitcoin, by our last count, most of it seized.\n\nPaid out at ${closeWord}’s close in $1 bills and stacked: ${f0(govKm)} km tall.\n\n${south} Would you rather the government held bills or coins?`,
+		text: `The US government holds ${f0(gov)} bitcoin, by our last count, most of it seized.\n\nPaid out at ${closeWord}’s close in $1 bills and stacked: ${f0(govKm)} km tall.\n\n${south} Should it hold bills or coins?`,
 		reply: `Capitol to Miami: about 1,490 km in a straight line. A $1 bill: 0.109 mm. Coin count: Arkham, 11 Nov. Bitcoin $${f0(px)}. Stack any holder:\n` + L('preset=us-govt&commodity=cash') },
 	{ id: 'satoshi-manhattan-central-park', at: '2026-12-20T17:00:00Z', media: () => jpg(get('manhattan_p-satoshi'), 'satoshi-manhattan'),
 		text: `Satoshi’s ${f0(sat)} bitcoin, spent on Manhattan land at ${closeWord}’s close: ${f0(satAcres)} acres, ${sm.big}% of the island.\n\n${parkLine}\n\nThe richest wallet in bitcoin, and it can’t buy the park. Did you expect more?`,
