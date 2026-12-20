@@ -38,8 +38,14 @@
 	const possessive = (name: string) => (name.endsWith('s') ? `${name}’` : `${name}’s`);
 	// The whole supply reads as a subject, not an owner.
 	const whole = $derived(holder.slug === 'market-cap');
-	const whose = $derived(whole ? 'all 21 million' : possessive(holder.label));
-	const subject = $derived(whole ? 'All 21 million bitcoin buy' : `${possessive(holder.label)} ${formatBtc(holder.btc)} buys`);
+	// The pizza coins have no owner to name: their label is just a number.
+	const pizza = $derived(holder.slug === 'pizza-day');
+	const whose = $derived(whole ? 'all 21 million' : pizza ? 'the pizza' : possessive(holder.label));
+	const subject = $derived(
+		whole ? 'All 21 million bitcoin buy' : pizza ? `The pizza ${formatBtc(holder.btc)} buy` : `${possessive(holder.label)} ${formatBtc(holder.btc)} buys`
+	);
+	/** Under 0.1% of the island, a share reads as "0.0%": say the area instead. */
+	const tiny = $derived(share < 0.001);
 	const dateLabel = $derived(
 		date ? new Date(date + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : ''
 	);
@@ -131,8 +137,12 @@
 			<p class="h">{subject} <span class="or">all</span> of Manhattan’s land</p>
 			<p class="sub">Every lot from the Battery to Inwood, with {both(finalM2 - DEVELOPABLE_M2)} to spare.</p>
 		{:else}
-			<p class="h">{subject} <span class="or">{pct(share)}</span> of Manhattan’s land</p>
-			<p class="sub">From the Battery to {finalFrame.street ?? 'the Battery'}. That’s it.</p>
+			{#if tiny}
+				<p class="h">{subject} <span class="or">{formatArea(finalM2, 'imperial')}</span> of Manhattan’s land</p>
+			{:else}
+				<p class="h">{subject} <span class="or">{pct(share)}</span> of Manhattan’s land</p>
+			{/if}
+			<p class="sub">{finalFrame.street ? `From the Battery to ${finalFrame.street}. That’s it.` : 'All of it at the Battery, the island’s southern tip.'}</p>
 		{/if}
 	</div>
 
