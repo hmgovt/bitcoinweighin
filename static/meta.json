@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-20T07:21:06.965Z",
+  "lastUpdated": "2026-12-21T08:03:01.212Z",
   "dateRange": {
     "first": "2013-01-02",
-    "last": "2026-12-19"
+    "last": "2026-12-20"
   },
-  "totalDates": 5095,
-  "fileSizeBytes": 645156,
+  "totalDates": 5096,
+  "fileSizeBytes": 645303,
   "sources": [
     {
       "id": "btc",
