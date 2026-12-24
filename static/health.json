@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-23T08:00:42.005Z",
+  "lastRun": "2026-12-24T08:00:28.823Z",
   "type": "daily",
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "sources": {
     "btc": {
       "status": "ok",
@@ -24,37 +24,67 @@
     "oil_brent": {
       "status": "carry-back",
       "httpStatus": 200,
-      "rowCount": 2,
-      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=DCOILBRENTEU&observation_start=2026-12-12&observation_end=2026-12-22&api_key=***&file_type=json",
-      "matchedDate": "2026-12-15"
+      "rowCount": 7,
+      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=DCOILBRENTEU&observation_start=2026-12-13&observation_end=2026-12-23&api_key=***&file_type=json",
+      "matchedDate": "2026-12-22"
     },
     "gasoline": {
       "status": "carry-back",
       "httpStatus": 200,
       "rowCount": 2,
-      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=GASREGW&observation_start=2026-12-12&observation_end=2026-12-22&api_key=***&file_type=json",
+      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=GASREGW&observation_start=2026-12-13&observation_end=2026-12-23&api_key=***&file_type=json",
       "matchedDate": "2026-12-21"
     },
     "diesel": {
       "status": "carry-back",
       "httpStatus": 200,
       "rowCount": 2,
-      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=GASDESW&observation_start=2026-12-12&observation_end=2026-12-22&api_key=***&file_type=json",
+      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=GASDESW&observation_start=2026-12-13&observation_end=2026-12-23&api_key=***&file_type=json",
       "matchedDate": "2026-12-21"
     }
   },
   "revisions": [
     {
-      "date": "2026-12-21",
-      "field": "gasoline",
-      "from": 3.393,
-      "to": 3.324
+      "date": "2026-12-16",
+      "field": "brent",
+      "from": 83.33,
+      "to": 85.39
+    },
+    {
+      "date": "2026-12-17",
+      "field": "brent",
+      "from": 83.33,
+      "to": 92.59
+    },
+    {
+      "date": "2026-12-18",
+      "field": "brent",
+      "from": 83.33,
+      "to": 90.39
+    },
+    {
+      "date": "2026-12-19",
+      "field": "brent",
+      "from": 83.33,
+      "to": 90.39
+    },
+    {
+      "date": "2026-12-20",
+      "field": "brent",
+      "from": 83.33,
+      "to": 90.39
     },
     {
       "date": "2026-12-21",
-      "field": "diesel",
-      "from": 5.015,
-      "to": 4.786
+      "field": "brent",
+      "from": 83.33,
+      "to": 92.01
+    },
+    {
+      "date": "2026-12-22",
+      "field": "brent",
+      "from": 83.33,
+      "to": 93.05
     }
   ],
   "cross_validation": {
