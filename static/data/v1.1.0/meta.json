@@ -1,11 +1,11 @@
 {
   "version": "1.1.0",
-  "last_updated": "2026-12-29T08:55:56.700Z",
+  "last_updated": "2026-12-30T08:47:58.260Z",
   "coverage": {
     "first_date": "2013-01-02",
-    "last_date": "2026-12-28"
+    "last_date": "2026-12-29"
   },
-  "row_count": 5104,
+  "row_count": 5105,
   "title": "Bitcoin Weigh-In Daily Commodity Price Dataset",
   "abstract": "Daily commodity prices denominated in Bitcoin, 2013-present. Raw USD closes for BTC, gold, silver, platinum, copper, Brent crude, wheat, and coffee, US weekly retail gasoline and diesel prices, plus derived per-BTC values and a deterministically computed BTC circulating supply.",
   "homepage": "https://bitcoinweighin.com/data",
@@ -201,12 +201,12 @@
   },
   "checksums": {
     "CHANGELOG.md": "5befac0f04e28e2e5da4354bed2471597d7e18f49f1aaa23a4143c38a057a400",
-    "CITATION.cff": "f5047ec1cdd36f6c4950e5877788113fa7429397d0b6267334f00e355f680148",
+    "CITATION.cff": "eca9f0983c3f9461e4078fe928b0c0e0abc8bf1cacd08739d3fb2ba9b99f89b2",
     "LICENSE.txt": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
-    "prices.csv": "94f88783fe2e5aa5ee4c719a3338ff7e5006174cc1ceaa8e4706d47c81b8f694",
-    "prices.json": "e843e7e52cbbf772be6116f770ac48b7bd8e4959724194e759153275e39aaaa2",
-    "prices.ndjson": "b273a9accecb58160c731d21eafe68eb76e9f0a08fc04821fdf06cb38369eb42",
-    "prices.parquet": "e8c4b4d653733b213ddd43ea697a7274675941da7a8ab06204a9eb061990265b",
+    "prices.csv": "d625075698e90944432f21eeb9d5f7b53299a9d0f42564e530e4b8af8f9d83e4",
+    "prices.json": "34e5f5d83db70e5e2bf882919c064f34a7d6e6fd650e8b5cb39c476556e0b880",
+    "prices.ndjson": "d240b0ff585504ecd06b1cd43a7608a51b075995a06f5b704334eadb9dd3550b",
+    "prices.parquet": "d19f6b141becea9f74efee91e8d869ec6b6334c8d09fa1eb0edd2d9cce6c99de",
     "schema.json": "0dc2ab5954df6178adcf0dc4ebf72e11c824e299f51055a147e10a6b63bc77a1"
   }
 }
