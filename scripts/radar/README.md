@@ -10,7 +10,7 @@ A Cloudflare Worker (`workers/radar-trigger`) starts each run on time; GitHub's
 own schedule in the workflow is only the fallback, because GitHub runs busy
 schedules late or not at all.
 
-1. **Sweep** (`sweep.ts`): one TwitterAPI.io search for every original post from
+1. **Sweep** (`sweep.ts`): an X search for every original post from
    the watchlist since the last run. On-topic posts wait as "pending"; once one is
    10+ minutes old its counts are re-read. If its heat clears `sweep.minHeat`, and
    the daily caps allow, it becomes a candidate with a fact sheet (`facts.ts`,
@@ -27,7 +27,18 @@ between runs in the Actions cache under `.radar-state/`.
 
 ## Secrets
 
-`TWITTERAPI_IO_KEY`, `CLAUDE_CODE_OAUTH_TOKEN` (run `claude setup-token`
+For live reads set `BLIPBIRD_API_KEY` in the sweep environment. In Actions, map
+the new secret to that same variable in the sweep step. It takes precedence
+over `TWITTERAPI_IO_KEY`, which selects the discontinued TwitterAPI.io service.
+The fixture path needs neither key.
+
+Blipbird search is $0.30 per 1,000 results and timelines are $0.15 per 1,000
+before filtering. Each successful page costs at least $0.00030 for search or
+$0.00020 for a timeline, even if empty. ID batches cost $0.00020 per distinct
+ID checked in each request, including missing posts. The optional
+`--verify` profile checks are separate from the post cost summary.
+
+Drafts and alerts use `CLAUDE_CODE_OAUTH_TOKEN` (run `claude setup-token`
 locally) and `DISCORD_WEBHOOK_URL`.
 
 ## Running it by hand

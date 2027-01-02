@@ -1,12 +1,14 @@
 /**
- * api.ts — what the radar scripts share: the TwitterAPI.io client, the post
+ * api.ts — what the radar scripts share: the X reader, the post
  * shape it returns, the watchlist, and how "hot" a post is.
  *
- * Needs TWITTERAPI_IO_KEY. Never log it.
+ * Uses the configured reader key. Never log it.
  */
 import { readFile } from 'node:fs/promises';
 
-const API = 'https://api.twitterapi.io/twitter';
+const blipbirdKey = process.env.BLIPBIRD_API_KEY?.trim();
+const API = blipbirdKey ? 'https://api.blipbird.com/twitter' : 'https://api.twitterapi.io/twitter';
+export const readerName = blipbirdKey ? 'Blipbird' : 'TwitterAPI.io';
 
 export interface Post {
 	id: string; url: string; text: string; createdAt: string;
@@ -28,13 +30,18 @@ export const loadWatchlist = async (): Promise<Watchlist> => JSON.parse(await re
 /** Each handle with the group it sits in. */
 export const handlesOf = (wl: Watchlist) => Object.entries(wl.groups).flatMap(([group, g]) => g.accounts.map((h) => ({ h, group })));
 
-// TwitterAPI.io's free tier allows one request every 5 seconds; paid accounts
-// can set TWITTERAPI_IO_GAP_MS lower.
+// Keep the existing pacing override for both readers.
 const GAP_MS = Number(process.env.TWITTERAPI_IO_GAP_MS ?? 5200);
 let lastCall = 0;
 export const usage = { requests: 0, returned: 0, credits: 0 };
-/** Posts cost 15 credits each, with a 15-credit floor per call. */
-const charge = (n: number) => { usage.returned += n; usage.credits += Math.max(15, 15 * n); };
+// Estimate in the radar's existing units (100,000 credits per USD).
+const charge = (n: number, kind: 'search' | 'timeline' | 'ids', checked = 0) => {
+	usage.returned += n;
+	if (!blipbirdKey) usage.credits += Math.max(15, 15 * n);
+	else if (kind === 'search') usage.credits += Math.max(1, n) * 30;
+	else if (kind === 'timeline') usage.credits += Math.max(20, n * 15);
+	else usage.credits += Math.max(checked, n) * 20;
+};
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Waits before each retry of a 5xx: the upstream's 503s are flaky, and usually clear within seconds. */
@@ -53,14 +60,14 @@ export class ApiError extends Error {
 export const isTransient = (e: unknown): boolean => e instanceof ApiError && (e.status === 0 || e.status === 429 || e.status >= 500);
 
 export async function api<T>(path: string, attempt = 0): Promise<T> {
-	const key = process.env.TWITTERAPI_IO_KEY;
-	if (!key) throw new Error('TWITTERAPI_IO_KEY is not set');
+	const key = blipbirdKey || process.env.TWITTERAPI_IO_KEY;
+	if (!key) throw new Error('Set BLIPBIRD_API_KEY for live radar reads');
 	const wait = lastCall + GAP_MS - Date.now();
 	if (wait > 0) await sleep(wait);
 	lastCall = Date.now();
 	usage.requests++;
 	let res: Response;
-	try { res = await fetch(`${API}${path}`, { headers: { 'x-api-key': key } }); }
+	try { res = await fetch(`${API}${path}`, { headers: { 'x-api-key': key }, redirect: 'error' }); }
 	catch (e) { throw new ApiError(`${path.split('?')[0]}: ${(e as Error).message}`, 0); }
 	if (res.status === 429 && attempt === 0) { await sleep(GAP_MS); return api<T>(path, 1); }
 	// HTTP/2 sends no reason phrase, so statusText may be empty.
@@ -89,13 +96,13 @@ export async function recentPosts(userName: string): Promise<Post[]> {
 	type R = { data?: { tweets?: Post[] }; tweets?: Post[] };
 	const r = await api<R>(`/user/last_tweets?userName=${encodeURIComponent(userName)}&includeReplies=false`);
 	const tweets = r.data?.tweets ?? r.tweets ?? [];
-	charge(tweets.length);
+	charge(tweets.length, 'timeline');
 	return tweets.filter(isOriginal);
 }
 
 /**
  * Every original post from these accounts since a moment, newest first, via
- * advanced search: one call per page of 20, paying only for what's new.
+ * advanced search: one call per page, charged before local filtering.
  * X caps query length, so handles go in batches.
  */
 export async function postsSince(handles: string[], sinceSec: number, untilSec: number): Promise<Post[]> {
@@ -107,7 +114,7 @@ export async function postsSince(handles: string[], sinceSec: number, untilSec: 
 			type R = { tweets?: Post[]; has_next_page?: boolean; next_cursor?: string };
 			const r = await api<R>(`/tweet/advanced_search?queryType=Latest&query=${encodeURIComponent(q)}&cursor=${encodeURIComponent(cursor)}`);
 			const tweets = r.tweets ?? [];
-			charge(tweets.length);
+			charge(tweets.length, 'search');
 			out.push(...tweets.filter(isOriginal));
 			if (!r.has_next_page || !r.next_cursor || !tweets.length) break;
 			cursor = r.next_cursor;
@@ -121,8 +128,9 @@ export async function postsByIds(ids: string[]): Promise<Post[]> {
 	const out: Post[] = [];
 	for (let i = 0; i < ids.length; i += 100) {
 		type R = { tweets?: Post[] };
-		const r = await api<R>(`/tweets?tweet_ids=${ids.slice(i, i + 100).join(',')}`);
-		charge(r.tweets?.length ?? 0);
+		const batch = ids.slice(i, i + 100);
+		const r = await api<R>(`/tweets?tweet_ids=${batch.join(',')}`);
+		charge(r.tweets?.length ?? 0, 'ids', new Set(batch).size);
 		out.push(...(r.tweets ?? []));
 	}
 	return out;
@@ -130,7 +138,7 @@ export async function postsByIds(ids: string[]): Promise<Post[]> {
 
 /** What the calls so far cost (1 USD = 100,000 credits). */
 export function costLine(): string {
-	return `TwitterAPI.io: ${usage.requests} requests, ${usage.returned} posts returned, ~${usage.credits.toLocaleString('en-US')} credits (~$${(usage.credits / 100_000).toFixed(4)}).`;
+	return `${readerName}: ${usage.requests} requests, ${usage.returned} posts returned, ~${usage.credits.toLocaleString('en-US')} credits (~$${(usage.credits / 100_000).toFixed(4)}).`;
 }
 
 /** Minutes since midnight in a time zone. */

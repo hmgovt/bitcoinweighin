@@ -1,7 +1,7 @@
 /**
  * dry-run.ts — what the reply radar would have flagged over the last N hours.
  *
- * Reads each watchlist account's recent posts from TwitterAPI.io, keeps the
+ * Reads each watchlist account's recent posts from the configured reader, keeps the
  * ones posted inside the waking window that took off fast, matches each to one
  * of our angles, drafts a reply with live figures, and prints the list (and,
  * with --discord, posts it as one digest to DISCORD_WEBHOOK_URL).
@@ -9,7 +9,7 @@
  *   NODE_USE_ENV_PROXY=1 npx tsx scripts/radar/dry-run.ts [--hours=24] [--discord] [--verify]
  *
  * --verify only checks the handles exist and prints their follower counts.
- * Needs TWITTERAPI_IO_KEY (and DISCORD_WEBHOOK_URL for --discord).
+ * Needs a reader key (and DISCORD_WEBHOOK_URL for --discord).
  */
 import { draftReply, type Draft } from './angles.ts';
 import { api, costLine, handlesOf, heat, hm, loadWatchlist, localMinutes, recentPosts, type Post } from './api.ts';
